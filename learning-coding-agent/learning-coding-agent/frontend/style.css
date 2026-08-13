@@ -1,0 +1,154 @@
+/* Design tokens ---------------------------------------------------- */
+:root {
+  --bg: #14161c;
+  --panel: #1b1e26;
+  --panel-raised: #22262f;
+  --border: #2c3040;
+  --text: #e8e6df;
+  --text-dim: #9198a8;
+  --accent: #7c83fd;      /* primary -- selection / links / user bubble */
+  --accent-dim: #565c9e;
+  --positive: #4fd1c5;    /* teal -- confidence growth, accept */
+  --negative: #f2777a;    /* coral -- confidence decay, reject */
+  --mono: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --sans: 'Space Grotesk', 'Inter', system-ui, -apple-system, sans-serif;
+  --radius: 8px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--text);
+  background-image:
+    radial-gradient(circle at 10% 0%, rgba(124,131,253,0.08), transparent 40%),
+    radial-gradient(circle at 90% 100%, rgba(79,209,197,0.06), transparent 40%);
+}
+
+.app { max-width: 960px; margin: 0 auto; padding: 24px 20px 60px; }
+
+/* Header ------------------------------------------------------------ */
+.app-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-bottom: 16px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+.app-header h1 { font-size: 1.15rem; font-weight: 600; margin: 0; letter-spacing: -0.01em; }
+.app-header nav { display: flex; gap: 4px; margin-left: auto; }
+
+.tab-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-dim);
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  padding: 8px 14px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.tab-btn:hover { color: var(--text); background: var(--panel-raised); }
+.tab-btn.active { color: var(--bg); background: var(--accent); font-weight: 600; }
+
+#reset-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+  font-size: 0.78rem;
+  padding: 7px 12px;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+#reset-btn:hover { color: var(--negative); border-color: var(--negative); }
+
+/* Tabs ---------------------------------------------------------------- */
+.tab-panel { display: none; }
+.tab-panel.active { display: block; animation: fade-in 0.18s ease; }
+@keyframes fade-in { from { opacity: 0; transform: translateY(2px); } to { opacity: 1; transform: none; } }
+
+/* Chat ------------------------------------------------------------- */
+.chat-window {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  min-height: 360px;
+  max-height: 55vh;
+  overflow-y: auto;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.msg { max-width: 82%; padding: 12px 14px; border-radius: 10px; line-height: 1.5; font-size: 0.92rem; white-space: pre-wrap; }
+.msg.user { align-self: flex-end; background: var(--accent); color: #fff; border-bottom-right-radius: 2px; }
+.msg.assistant { align-self: flex-start; background: var(--panel-raised); border: 1px solid var(--border); border-bottom-left-radius: 2px; font-family: var(--mono); font-size: 0.85rem; }
+.msg.system { align-self: center; color: var(--text-dim); font-size: 0.78rem; font-style: italic; }
+
+.msg-prefs { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px; }
+.pref-chip { font-family: var(--sans); font-size: 0.7rem; background: rgba(79,209,197,0.12); color: var(--positive); border: 1px solid rgba(79,209,197,0.35); padding: 2px 8px; border-radius: 999px; }
+
+.feedback-row { margin-top: 10px; display: flex; gap: 8px; }
+.feedback-row button {
+  font-size: 0.75rem; border-radius: 6px; border: 1px solid var(--border);
+  background: var(--panel); color: var(--text-dim); padding: 4px 10px; cursor: pointer;
+}
+.feedback-row button:hover { color: var(--text); border-color: var(--accent); }
+.feedback-row button.used { opacity: 0.4; pointer-events: none; }
+
+.clarifying-box {
+  margin-top: 10px; padding: 10px 14px; border-radius: var(--radius);
+  background: rgba(124,131,253,0.1); border: 1px dashed var(--accent-dim);
+  font-size: 0.85rem; color: var(--text);
+}
+.clarifying-box.hidden { display: none; }
+
+.chat-form { display: flex; gap: 10px; margin-top: 14px; }
+#chat-input {
+  flex: 1; background: var(--panel); border: 1px solid var(--border); color: var(--text);
+  border-radius: var(--radius); padding: 12px 14px; font-family: var(--sans); font-size: 0.9rem;
+}
+#chat-input:focus { outline: none; border-color: var(--accent); }
+.chat-form button {
+  background: var(--accent); color: #fff; border: none; border-radius: var(--radius);
+  padding: 0 20px; font-weight: 600; cursor: pointer; font-family: var(--sans);
+}
+.chat-form button:hover { background: var(--accent-dim); }
+
+/* Dashboard -- signature "tape meter" confidence bars ---------------- */
+h2 { font-size: 1rem; color: var(--text-dim); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; margin: 24px 0 14px; }
+
+.profile-category { margin-bottom: 22px; }
+.profile-category-title { font-size: 0.8rem; color: var(--text-dim); margin-bottom: 8px; font-family: var(--mono); }
+
+.tape-row { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+.tape-label { width: 140px; flex-shrink: 0; font-size: 0.85rem; font-family: var(--mono); }
+.tape-track {
+  flex: 1; height: 14px; background: var(--panel); border: 1px solid var(--border);
+  border-radius: 3px; overflow: hidden; position: relative;
+  background-image: repeating-linear-gradient(90deg, rgba(255,255,255,0.03) 0 2px, transparent 2px 6px);
+}
+.tape-fill { height: 100%; border-radius: 2px; transition: width 0.5s cubic-bezier(.2,.8,.2,1); }
+.tape-pct { width: 44px; text-align: right; font-size: 0.78rem; color: var(--text-dim); font-family: var(--mono); }
+
+.empty-state { color: var(--text-dim); font-size: 0.85rem; font-style: italic; padding: 20px 0; }
+
+/* History table ------------------------------------------------------ */
+table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+th { color: var(--text-dim); font-weight: 600; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; }
+td { font-family: var(--mono); }
+.delta-pos { color: var(--positive); }
+.delta-neg { color: var(--negative); }
+
+@media (max-width: 560px) {
+  .app-header { flex-direction: column; align-items: stretch; }
+  .app-header nav { margin-left: 0; }
+  .tape-label { width: 96px; font-size: 0.75rem; }
+}

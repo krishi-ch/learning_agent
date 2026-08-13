@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Learning Coding Agent</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <h1>🧠 Learning Coding Assistant</h1>
+      <nav>
+        <button class="tab-btn active" data-tab="chat">Chat</button>
+        <button class="tab-btn" data-tab="dashboard">Learning Dashboard</button>
+        <button class="tab-btn" data-tab="history">Learning History</button>
+      </nav>
+      <button id="reset-btn" title="Wipe the learned profile">Reset Profile</button>
+    </header>
+
+    <main>
+      <section id="tab-chat" class="tab-panel active">
+        <div id="chat-window" class="chat-window"></div>
+        <div id="clarifying-box" class="clarifying-box hidden"></div>
+        <form id="chat-form" class="chat-form">
+          <input id="chat-input" type="text" placeholder="Enter coding request..." autocomplete="off" />
+          <button type="submit">Send</button>
+        </form>
+      </section>
+
+      <section id="tab-dashboard" class="tab-panel">
+        <h2>Developer Learning Profile</h2>
+        <div id="profile-bars"></div>
+      </section>
+
+      <section id="tab-history" class="tab-panel">
+        <h2>Recent Learning Events</h2>
+        <table id="history-table">
+          <thead>
+            <tr><th>Time</th><th>Category</th><th>Value</th><th>Old</th><th>New</th><th>Type</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
